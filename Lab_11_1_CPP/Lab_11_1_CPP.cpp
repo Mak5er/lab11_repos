@@ -1,6 +1,6 @@
-// Lab_11_1.cpp
+// Lab_11_1_CPP.cpp
 // Reva Maksym, RI-13, Variant 23
-// Lab 11.1: Character search in a text file (locate line i and position j of the 3rd comma)
+// Lab 11.1 (C++ version): Character search using ifstream, ofstream, std::string
 
 #include <cerrno>
 #include <cstdlib>
@@ -8,7 +8,6 @@
 #include <fstream>
 #include <iostream>
 #include <string>
-#include <utility>
 
 using namespace std;
 
@@ -71,7 +70,7 @@ bool AutoCreateFile(const string& filename)
         "Algorytmizatsiia, struktury danykh, faily ta testy"
     };
     const char* fillerLines[] = {
-        "Zvy chainyi riadok bez rozdilovykh znakiv",
+        "Zvychainyi riadok bez rozdilovykh znakiv",
         "Druhyi tekstovyi riadok dlia perevirky pozitsii",
         "Potochna obrobka failu bez zavantazhennia u masyv"
     };
@@ -83,7 +82,7 @@ bool AutoCreateFile(const string& filename)
     int commaLine1 = rand() % totalLines;
     int commaLine2 = (commaLine1 + 1 + rand() % (totalLines - 1)) % totalLines;
 
-    // Генеруємо мікс рядків і гарантуємо наявність щонайменше 3 ком у файлі
+    // Гарантуємо щонайменше 3 коми у згенерованому файлі
     for (int i = 0; i < totalLines; i++)
     {
         if (i == commaLine1 || i == commaLine2)
@@ -105,9 +104,8 @@ bool CreateFileManual(const string& filename)
     int count = ReadInt("Skilky riadkiv zapysaty u fail (1..20): ", 1, 20);
     for (int i = 0; i < count; i++)
     {
-        string prompt = "  Riadok #" + to_string(i + 1) + ": ";
         string line;
-        cout << prompt;
+        cout << "  Riadok #" << i + 1 << ": ";
         if (!getline(cin, line))
             line = "";
         if (!line.empty() && line.back() == '\r')
@@ -176,7 +174,7 @@ int main()
 {
     srand(static_cast<unsigned>(time(nullptr)));
 
-    cout << "Vyberit rezhym roboty z failom t:" << endl;
+    cout << "Vyberit rezhym roboty z failom t (mova C++):" << endl;
     cout << "  [1] - avtogeneruvaty fail i znaity 3-tiu komu" << endl;
     cout << "  [2] - stvoryty fail vruchnu i znaity 3-tiu komu" << endl;
     cout << "  [3] - vidkryty isnuiuchyi fail (vvesty imia failu)" << endl;

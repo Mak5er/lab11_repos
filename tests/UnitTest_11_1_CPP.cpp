@@ -1,20 +1,20 @@
-// UnitTest_11_1.cpp
+// UnitTest_11_1_CPP.cpp
 // Reva Maksym
-// Unit test for Lab_11_1.cpp (finding the 3rd comma in a text file)
+// Unit test for Lab_11_1_CPP.cpp (C++ streams version)
 
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "doctest.h"
 
 #include <cstdio>
-#define main lab_11_1_main
-#include "../Lab_11_1/Lab_11_1.cpp"
+#define main lab_11_1_cpp_main
+#include "../Lab_11_1_CPP/Lab_11_1_CPP.cpp"
 #undef main
 
-TEST_SUITE("UnitTest_11_1")
+TEST_SUITE("UnitTest_11_1_CPP")
 {
     TEST_CASE("FindThirdComma finds exact 1-based line and position across lines")
     {
-        const std::string path = "/tmp/lab11_ut_11_1.txt";
+        const std::string path = "/tmp/lab11_ut_11_1_cpp.txt";
         {
             std::ofstream fout(path);
             fout << "one, two\n"
@@ -25,15 +25,15 @@ TEST_SUITE("UnitTest_11_1")
         int lineNum = 0, posNum = 0;
         CHECK(FindThirdComma(path, lineNum, posNum) == true);
         CHECK(lineNum == 3);
-        CHECK(posNum == 11); // "three,four," -> 11th char
+        CHECK(posNum == 11);
 
         std::remove(path.c_str());
     }
 
     TEST_CASE("FindThirdComma finds 3rd comma on first line and rejects < 3 commas")
     {
-        const std::string path3 = "/tmp/lab11_ut_11_1_same.txt";
-        const std::string path2 = "/tmp/lab11_ut_11_1_few.txt";
+        const std::string path3 = "/tmp/lab11_ut_11_1_cpp_same.txt";
+        const std::string path2 = "/tmp/lab11_ut_11_1_cpp_few.txt";
         {
             std::ofstream fout(path3);
             fout << "a,b,c,d\n";
@@ -51,7 +51,7 @@ TEST_SUITE("UnitTest_11_1")
         CHECK(FindThirdComma(path2, lineNum, posNum) == false);
         CHECK(lineNum == -1);
         CHECK(posNum == -1);
-        CHECK(FindThirdComma("/tmp/lab11_nonexistent_11_1.txt", lineNum, posNum) == false);
+        CHECK(FindThirdComma("/tmp/lab11_nonexistent_11_1_cpp.txt", lineNum, posNum) == false);
 
         std::remove(path3.c_str());
         std::remove(path2.c_str());
@@ -60,7 +60,7 @@ TEST_SUITE("UnitTest_11_1")
     TEST_CASE("AutoCreateFile always generates a file with at least 3 commas")
     {
         srand(42);
-        const std::string path = "/tmp/lab11_ut_11_1_auto.txt";
+        const std::string path = "/tmp/lab11_ut_11_1_cpp_auto.txt";
         CHECK(AutoCreateFile(path) == true);
         int lineNum = 0, posNum = 0;
         CHECK(FindThirdComma(path, lineNum, posNum) == true);
