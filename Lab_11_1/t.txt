@@ -1,0 +1,4 @@
+Pershyi riadok, de ye odna koma
+Zvychainyi tekst bez kom
+Tut, napryklad, ye shche dvi komy, i she odna
+Kintsevyi riadok failu

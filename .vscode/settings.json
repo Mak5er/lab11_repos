@@ -1,0 +1,19 @@
+{
+  "testMate.cpp.test.advancedExecutables": [
+    {
+      "pattern": "tests/UnitTest_*",
+      "cwd": "${workspaceFolder}",
+      "runTask": {
+        "before": ["Build Tests"]
+      }
+    }
+  ],
+  "testMate.cpp.test.parallelizationLimit": 1,
+  "code-runner.ignoreSelection": true,
+  "code-runner.saveAllFilesBeforeRun": true,
+  "code-runner.runInTerminal": true,
+  "code-runner.executorMap": {
+    "cpp": "cd \"$workspaceRoot\" && if [[ \"$dir\" == */tests* ]]; then make \"tests/$fileNameWithoutExt\" && \"./tests/$fileNameWithoutExt\"; else target=\"$(basename \"${dir%/}\")\" && make \"$target/$target\" && \"./$target/$target\"; fi",
+    "c": "cd \"$workspaceRoot\" && if [[ \"$dir\" == */tests* ]]; then make \"tests/$fileNameWithoutExt\" && \"./tests/$fileNameWithoutExt\"; else target=\"$(basename \"${dir%/}\")\" && make \"$target/$target\" && \"./$target/$target\"; fi"
+  }
+}
