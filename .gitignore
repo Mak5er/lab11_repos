@@ -1,8 +1,5 @@
 # Compiled binaries
 Lab_11_1/Lab_11_1
-Lab_11_2/Lab_11_2
-Lab_11_3/Lab_11_3
-Lab_11_4/Lab_11_4
 tests/UnitTest_*
 !tests/*.cpp
 !tests/*.h

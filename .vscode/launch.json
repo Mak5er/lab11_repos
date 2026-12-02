@@ -13,45 +13,6 @@
             "externalConsole": false,
             "MIMode": "lldb",
             "preLaunchTask": "Build Labs"
-        },
-        {
-            "name": "Run Lab_11_2",
-            "type": "cppdbg",
-            "request": "launch",
-            "program": "${workspaceFolder}/Lab_11_2/Lab_11_2",
-            "args": [],
-            "stopAtEntry": false,
-            "cwd": "${workspaceFolder}/Lab_11_2",
-            "environment": [],
-            "externalConsole": false,
-            "MIMode": "lldb",
-            "preLaunchTask": "Build Labs"
-        },
-        {
-            "name": "Run Lab_11_3",
-            "type": "cppdbg",
-            "request": "launch",
-            "program": "${workspaceFolder}/Lab_11_3/Lab_11_3",
-            "args": [],
-            "stopAtEntry": false,
-            "cwd": "${workspaceFolder}/Lab_11_3",
-            "environment": [],
-            "externalConsole": false,
-            "MIMode": "lldb",
-            "preLaunchTask": "Build Labs"
-        },
-        {
-            "name": "Run Lab_11_4",
-            "type": "cppdbg",
-            "request": "launch",
-            "program": "${workspaceFolder}/Lab_11_4/Lab_11_4",
-            "args": [],
-            "stopAtEntry": false,
-            "cwd": "${workspaceFolder}/Lab_11_4",
-            "environment": [],
-            "externalConsole": false,
-            "MIMode": "lldb",
-            "preLaunchTask": "Build Labs"
         }
     ]
 }
